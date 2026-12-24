@@ -27,4 +27,14 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
-  - Innkeeper: index.md
+  - Architecture: index.md
+  - Planning:
+      - Current Status: planning/current-status.md
+      - Future Development: planning/future-development.md
+      - Configuration Review: planning/configuration-review.md
+  - Connections:
+      - Discord Connection: connections/discord-connection.md
+      - Scryfall Connection: connections/scryfall-connection.md
+  - Guides:
+      - Requirements and Extras: guides/requirements-and-extras.md
+      - Deployment Guide: guides/deployment-guide.md

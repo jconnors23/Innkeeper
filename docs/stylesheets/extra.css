@@ -81,14 +81,8 @@
   color: #f0c869;
 }
 
-/* A single page: the left navigation holds one entry, so hide both sidebars. */
-.md-sidebar--primary,
+/* One index only: the left navigation. Hide the right-hand table of contents. */
 .md-sidebar--secondary,
 .md-nav--secondary {
   display: none !important;
-}
-
-.md-content {
-  margin-left: auto;
-  margin-right: auto;
 }
