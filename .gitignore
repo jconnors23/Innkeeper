@@ -23,3 +23,13 @@ yarn-debug.log*
 yarn-error.log*
 .env
 dist
+
+# docs site build output and Python virtual environment
+site/
+.venv/
+
+# local working files
+local/
+local-docs/
+.cursor/
+.kiro/

@@ -1,0 +1,30 @@
+site_name: Innkeeper Documentation
+site_description: Discord bot that fetches Magic the Gathering cards from Scryfall and displays them for users.
+site_url: https://jconnors23.github.io/Innkeeper/
+repo_url: https://github.com/jconnors23/Innkeeper
+repo_name: jconnors23/Innkeeper
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+  features:
+    - navigation.sections
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Innkeeper: index.md

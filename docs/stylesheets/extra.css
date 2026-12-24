@@ -1,0 +1,94 @@
+/* Wizard-style fonts: Cinzel for headings, Crimson Pro for body text. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600&display=swap");
+
+/*
+  Palette: a midnight-blue spellbook page with gold trim and parchment text.
+  The five Magic mana colors are used for links, code, and table accents.
+*/
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0b0d1a;            /* midnight, the Island/Swamp dark */
+  --md-default-fg-color: #e8dfc8;            /* parchment */
+  --md-default-fg-color--light: #cfc4a6;
+  --md-default-fg-color--lighter: #8d8670;
+  --md-default-fg-color--lightest: #2c2a3f;
+
+  --md-primary-fg-color: #1a1440;            /* deep arcane indigo header */
+  --md-primary-bg-color: #f0e6c8;
+  --md-accent-fg-color: #d4af37;             /* gold trim */
+
+  --md-typeset-color: #e8dfc8;
+  --md-typeset-a-color: #6ab0f3;             /* blue mana */
+  --md-code-bg-color: #14122b;
+  --md-code-fg-color: #e8dfc8;
+  --md-code-hl-keyword-color: #e0594a;       /* red mana */
+  --md-code-hl-string-color: #5fb878;        /* green mana */
+  --md-code-hl-number-color: #d4af37;        /* gold */
+  --md-code-hl-function-color: #6ab0f3;
+  --md-footer-bg-color: #07081a;
+}
+
+.md-typeset,
+.md-typeset p,
+.md-typeset li,
+.md-typeset td {
+  font-family: "Crimson Pro", Georgia, serif;
+  font-size: 0.95rem;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-header__title {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0.03em;
+  color: #f0e6c8;
+}
+
+.md-typeset h1 {
+  color: #d4af37;
+  font-weight: 700;
+}
+
+/* Gold rule under each section title, like an illuminated manuscript. */
+.md-typeset h2 {
+  border-bottom: 1px solid #d4af37;
+  padding-bottom: 0.2em;
+}
+
+.md-header {
+  background: linear-gradient(90deg, #1a1440 0%, #2b1a5c 100%);
+  border-bottom: 2px solid #d4af37;
+}
+
+/* Tables: indigo header row, gold hairlines. */
+.md-typeset table:not([class]) {
+  border: 1px solid #3a3360;
+  background: #11102a;
+}
+
+.md-typeset table:not([class]) th {
+  background: #231a52;
+  color: #f0e6c8;
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid #2c2a3f;
+}
+
+.md-typeset code {
+  color: #f0c869;
+}
+
+/* A single page: the left navigation holds one entry, so hide both sidebars. */
+.md-sidebar--primary,
+.md-sidebar--secondary,
+.md-nav--secondary {
+  display: none !important;
+}
+
+.md-content {
+  margin-left: auto;
+  margin-right: auto;
+}

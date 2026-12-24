@@ -1,48 +1,94 @@
-# Innkeeper:
+# Innkeeper
 
-Discord bot that fetches Magic the Gathering Cards from Scryfall and displays them for users.
+Innkeeper is a Discord bot that looks up Magic the Gathering cards. A user types a card name between two `#` characters, such as `#Snapcaster Mage#`, and the bot replies with the card image and its regular and foil prices. Card data comes from the [Scryfall API](https://scryfall.com/docs/api).
 
-The following is a quick demonstration of Innkeeper: 
+The following is a quick demonstration of Innkeeper:
 
 https://user-images.githubusercontent.com/9403665/185666825-95b6b72b-9a69-439f-a716-5a3edce8f042.mp4
 
-# Table of Contents:
+**Full documentation:** https://jconnors23.github.io/Innkeeper/
 
-[Project Intution](#project-intuition)
+## Table of Contents
 
-[Technologies](#technologies)
+- [How It Works](#how-it-works)
+- [Technologies](#technologies)
+- [Project Files](#project-files)
+- [Quick Start](#quick-start)
+- [Documentation Site](#documentation-site)
 
-[Installation](#installation) 
+## How It Works
 
-[Future Deployment](#future-deployment)
+```mermaid
+flowchart LR
+    A[Discord message with #name#] --> B[Innkeeper bot]
+    B --> C[Scryfall API]
+    C --> B
+    B --> D[Reply with card images and prices]
+```
 
-# Project Intuition:
+For how each part of the code works, see the [documentation](https://jconnors23.github.io/Innkeeper/#how-it-is-built).
 
-This bot serves as a tool for users in a Discord server. It enables our community to fetch Magic the Gathering cards with ease and helps facilitate conversations concerning the game. It uses the Scryfall API to fetch cards. Developing Innkeeper has contributed to my learning through allowing me to develop with Discord JS, Typescript, Axios, Github Actions, and AWS services.
+## Technologies
 
-# Technologies
+Discord.js, TypeScript, Axios (card requests), GitHub Actions (deployment and docs), and AWS Lightsail (24/7 hosting).
 
-Discord JS: Developed using the Discord library to allow the bot to be integrated through Discord.
+## Project Files
 
-Typescript: Developed entirely in Typescript to allow for ease of understanding and clarity.
+```text
+innkeeper/
+├── index.ts                    # the bot
+├── index.test.ts               # automated tests
+├── .env_example                # template for the bot token file
+├── docs/                       # documentation site source
+├── mkdocs.yml                  # documentation site settings
+├── requirements-docs.txt       # Python packages for the docs site
+└── .github/workflows/
+    ├── ssh.yml                 # manual deploy to the server
+    └── docs.yml                # publishes the docs site to GitHub Pages
+```
 
-Axios: Get requests for fetching cards.
+## Quick Start
 
-Github Actions: Automated SSH deployment to AWS Services for hosting purposes.
+This needs Node.js 16.14.0 and npm 8.3.1, plus a bot created in the Discord developer portal. Setup details are in [Running the Bot](https://jconnors23.github.io/Innkeeper/#running-the-bot).
 
-AWS Services: AWS Lightsail for 24/7 hosting.
+```bash
+cp .env_example .env
+```
 
-# Installation
+Put your bot token in `.env`, then install and start:
 
-The following are actions for getting Innkeeper setup in your development environment:
+```bash
+npm i
+```
 
-Discord: You will need to have Discord developer portal access and create a bot for your respective server.
+```bash
+npm run dev
+```
 
-Env: Follow the .env_example file provided and create a .env file containing your bot's respective discord_token value.
+To run the tests:
 
-NPM: After cloning the repository, run npm i to install the necessary packages.
+```bash
+npm test
+```
 
-NPM: Npm run build, npm run start, and npm run dev are respective commands for building, starting, and running the bot in dev mode.
+## Documentation Site
 
-Github Action: The SSH Deploy Github Action runs the necessary commands for Innkeeper to be deployed and hosted 24/7 via AWS Lightsail. If you wish to use this action, create and set up an AWS Lightsail instance for your bot.
+The documentation is a single MkDocs page in `docs/index.md`. To preview it, you need Python 3.11 or newer.
 
+```bash
+python3 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+```bash
+pip install -r requirements-docs.txt
+```
+
+```bash
+mkdocs serve
+```
+
+Pushes to `main` that change the docs publish the site through GitHub Pages. The one-time setup is in [Deployment](https://jconnors23.github.io/Innkeeper/#deployment).
